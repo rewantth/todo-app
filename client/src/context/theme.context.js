@@ -1,36 +1,31 @@
-import React from "react"
-import { useState, useEffect } from "react"
+import React, { useEffect, useState } from "react"
+import { readStorage, writeStorage } from "../utils/storage"
+
 const ThemeContext = React.createContext()
+const THEME_KEY = "darkmode"
+
+// A saved choice wins; otherwise follow the operating system, defaulting to dark.
+function initialDarkmode() {
+  const stored = readStorage(THEME_KEY)
+  if (stored === "true") return true
+  if (stored === "false") return false
+  return !window.matchMedia?.("(prefers-color-scheme: light)").matches
+}
 
 const ThemeProviderWrapper = (props) => {
-  const [darkmode, setDarkmode] = useState(true)
+  const [darkmode, setDarkmode] = useState(initialDarkmode)
 
   const toggleDarkmodeHandler = () => {
-    const newDarkmode = !darkmode
-    localStorage.setItem('darkmode', newDarkmode)
-    setDarkmode(newDarkmode)
+    writeStorage(THEME_KEY, String(!darkmode))
+    setDarkmode(!darkmode)
   }
-  
+
   useEffect(() => {
-    const storedDarkmode = localStorage.getItem('darkmode')
-    if (storedDarkmode) {
-      const parsedDarkmode = JSON.parse(storedDarkmode)
-      setDarkmode(parsedDarkmode)
-    }
-  }, [])
-  
-  useEffect(() => {
-    if (darkmode) {
-      document.body.classList.add('darkmode')
-    } else {
-      document.body.classList.remove('darkmode')
-    }
+    document.body.classList.toggle("darkmode", darkmode)
   }, [darkmode])
 
   return (
-    <ThemeContext.Provider
-      value={{ toggleDarkmodeHandler }}
-    >
+    <ThemeContext.Provider value={{ darkmode, toggleDarkmodeHandler }}>
       {props.children}
     </ThemeContext.Provider>
   )

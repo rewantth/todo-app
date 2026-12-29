@@ -5,17 +5,14 @@ module.exports = (app) => {
   });
 
   app.use((err, req, res, next) => {
-    // whenever you call next(err), this middleware will handle the error
-    // always logs the error
-    console.error("ERROR", req.method, req.path, err);
+    if (res.headersSent) return next(err);
 
-    // only render if the error ocurred before sending the response
-    if (!res.headersSent) {
-      res
-        .status(500)
-        .json({
-          message: "Internal server error. Check the server console",
-        });
+    // body-parser marks bad or oversized request bodies with a 4xx status
+    if (err.status >= 400 && err.status < 500) {
+      return res.status(err.status).json({ message: "Invalid request" });
     }
+
+    console.error("ERROR", req.method, req.path, err);
+    res.status(500).json({ message: "Internal server error. Check the server console" });
   });
 };

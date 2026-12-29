@@ -20,13 +20,17 @@ const userSchema = new Schema({
     required: true,
     trim: true
   },
+  // Array order is the order the user arranged the tasks in.
   todos: [{
     task: {
       type: String,
       required: true,
       trim: true
     },
-    isCompleted: Boolean
+    isCompleted: Boolean,
+    dueDate: { type: String, default: '' },
+    priority: { type: String, enum: ['low', 'normal', 'high'], default: 'normal' },
+    category: { type: String, default: '', trim: true }
   }]
 })
 const User = mongoose.model("User", userSchema)

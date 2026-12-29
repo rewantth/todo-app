@@ -1,194 +1,271 @@
 .Home{
-  box-sizing: border-box;
-  padding: 0 8px;
-  max-width: 100%;
-  padding-top: 70px;
-  display: flex;
-  flex-direction: column;
+  width: 100%;
+  max-width: 790px;
+  padding: 16px 8px 48px;
 }
-nav{
-  margin-bottom: 30px;
-  box-sizing: border-box;
+.app-header{
+  margin-bottom: 20px;
   padding: 10px;
-  height: 65px;
+  min-height: 65px;
   background: #057d6e;
   border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: white;
-  box-shadow: 0 5px 5px rgba(0, 0, 0, 0.1);
-}
-nav button{
-  padding: 8px 15px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  background: transparent;
-  border: none;
-  border-radius: 1000px;
+  gap: 8px;
   color: white;
 }
-.filter-section{
+.app-header .theme-toggle, .header-button{
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.6);
   background: transparent;
-  width: max-content;
-  border-radius: 10px 10px 0 0;
+}
+.app-header :focus-visible{
+  outline-color: white;
+}
+.username{
   font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
 }
-.filter-section button{
-  padding: 5px 10px 0 10px;
-  background-color: transparent;
-  border: none;
-  border-radius: 10px 10px 0 0;
-  color: var(--text-color);
-  opacity: 0.5;
-}
-.darkmode .filter-section button{
-  opacity: 0.25;
-}
-.filter-section button.active{
-  color: var(--text-color);
-  background-color: var(--color-1);
-  opacity: 1;
-}
-.filter-section:has(button:not(:first-child).active) + main{
+.board, .notice{
+  background: var(--surface);
   border-radius: 10px;
-}
-main{
-  min-height: 200px;
-  position: relative;
-  box-sizing: border-box;
   padding: 20px;
-  padding-bottom: 0;
-  width: 750px;
-  max-width: 100%;
-  background-color: var(--color-1);
-  border-radius: 0 10px 10px 10px;
   box-shadow: 0 5px 5px rgba(0, 0, 0, 0.1);
 }
-main h1{
-  font-size: 1.25rem;
+.notice{
+  margin-bottom: 16px;
+  border: 2px solid var(--danger);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.board-heading{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.board-heading h1{
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+}
+.summary, .save-state{
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.overdue-count{
+  color: var(--danger);
+  font-weight: 600;
+}
+.save-state{
+  text-align: center;
+  padding: 12px;
+  min-height: 3em;
+}
+.add-form, .edit-form{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.add-row{
+  display: flex;
+  gap: 8px;
+}
+.task-fields, .toolbar-fields{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.field{
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.field label{
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.toolbar{
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.status-filter{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.status-filter button{
+  min-height: 40px;
+  padding: 4px 16px;
+  border-radius: 1000px;
+  border: 1px solid var(--border);
+  background: transparent;
+}
+.status-filter button[aria-pressed="true"]{
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.count{
+  font-size: 0.8rem;
+  margin-left: 4px;
+}
+.empty-state{
+  padding: 32px 0;
+  text-align: center;
+  color: var(--muted);
 }
 .todo-list{
   list-style: none;
+  margin-top: 12px;
 }
-.todo-list li{
+.todo-item{
   display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0 8px 8px;
+  border-bottom: 1px solid var(--border);
+  border-left: 4px solid transparent;
+}
+.todo-item.priority-high{
+  border-left-color: var(--danger);
+}
+.todo-item.is-dragging{
+  opacity: 0.45;
+}
+.todo-item.drop-before{
+  box-shadow: 0 -4px 0 var(--focus);
+}
+.todo-item.drop-after{
+  box-shadow: 0 4px 0 var(--focus);
+}
+.todo-item input[type="checkbox"]{
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+.todo-text{
+  flex: 1;
+  min-width: 0;
+}
+.todo-text label{
+  display: block;
+  overflow-wrap: anywhere;
+}
+.is-completed .todo-text label{
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.todo-meta{
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.badge{
+  font-size: 0.75rem;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 1000px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.is-overdue .badge.due, .priority-high .badge.priority{
+  color: var(--danger);
+  border-color: var(--danger);
+  font-weight: 600;
+}
+.todo-actions{
+  display: flex;
+  flex: none;
+}
+.icon-button{
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+}
+.icon-button:hover:not(:disabled){
+  background: var(--field);
+  color: var(--text);
+}
+.drag-handle{
+  width: 28px;
+  cursor: grab;
+  /* stops the page scrolling while a task is dragged by touch */
+  touch-action: none;
+}
+.edit-form{
+  width: 100%;
+  padding: 4px 4px 4px 0;
+}
+.edit-actions{
+  display: flex;
+  gap: 8px;
+}
+.board-footer{
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--color-2);
+  gap: 8px;
 }
-.todo-list li .todo-options-container{
+.undo-bar{
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
-}
-.todo-list li input[type="checkbox"]{
-  min-height: 20px;
-  min-width: 20px;
-  accent-color: var(--main-color-2);
-}
-.todo-list li label.todo{
-  color: var(--text-color);
-  flex-grow: 1;
-  padding: 10px;
-}
-.todo-list li input[type="checkbox"]:checked + label{
-  text-decoration: line-through;
-  color: var(--secondary-text-color);
-}
-.Home .todo-list-controls{
-  padding: 15px 0;
-  display: flex;
-  justify-content: flex-end;
-}  
-.Home .todo-list-controls > *{
-  cursor: pointer;
-}
-.overlay{
-  z-index: 555;
-  background: rgba(0, 0, 0, 0.65);
-  position: fixed;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.create-todo-modal{ 
-  margin-top: 150px;
-  width: 500px;
-  position: relative;
-  padding: 20px;
-  background-color: var(--color-1);
-  border-radius: 10px;
-  display: flex;
-  flex-direction: column;
   align-items: center;
   gap: 10px;
+  overflow-wrap: anywhere;
 }
-.create-todo-modal input{
-  box-sizing: border-box;
-  padding: 10px;
-  width: 100%;
-  background-color: var(--color-2);
-  border: none;
-  border-radius: 10px;
-  color: var(--text-color);
-}
-footer{
-  height: 100px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-footer a{
-  width: max-content;
-  color: var(--secondary-text-color);
-}
-footer a:hover{
-  color: var(--text-color);
+.clear-completed{
+  margin-left: auto;
 }
 @media (max-width: 600px){
-  nav button > *:not(svg){
-    display: none;
+  .board{
+    padding: 14px 10px;
   }
-}
-@media(max-width: 426px){
-  nav .username{
-    text-align: center;
+  .task-fields, .toolbar-fields{
+    grid-template-columns: 1fr 1fr;
   }
-  nav .username .lastname{
-    display: none;
+  .task-fields .field:last-child, .search-field{
+    grid-column: 1 / -1;
   }
-  main{
-    padding-right: 10px;
+  .theme-toggle-text{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
-  main .todo-list li input[type="checkbox"]{
-    height: 15px;
-    width: 15px;
-    min-height: unset;
-    min-width: unset;
+  .todo-item{
+    flex-wrap: wrap;
+    padding-left: 4px;
   }
-  main svg{
-    height: 22px;
-    width: 22px;
+  /* buttons drop to their own line so the task text keeps the full width */
+  .todo-actions{
+    flex-basis: 100%;
+    justify-content: flex-end;
   }
-  .Home main .todo-list-controls{
-    justify-content: center;
-  }
-
-  /* nav button{
-    padding: 8px 15px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    background: transparent;
-    border: none;
-    border-radius: 1000px;
-    color: white;
-  } */
-  
 }
